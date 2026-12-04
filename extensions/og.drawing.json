@@ -1,0 +1,8 @@
+{
+    "id": "og.drawing",
+    "name": "Drawing",
+    "description": "Draws polygons and lines on the ground.",
+    "npm": "@openglobus/ext-drawing",
+    "repo": "https://github.com/openglobus/og-extensions/tree/main/packages/drawing",
+    "official": true
+}

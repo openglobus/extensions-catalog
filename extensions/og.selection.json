@@ -1,0 +1,8 @@
+{
+    "id": "og.selection",
+    "name": "Selection",
+    "description": "Draws a rectangle on the ground and gives its extent.",
+    "npm": "@openglobus/ext-selection",
+    "repo": "https://github.com/openglobus/og-extensions/tree/main/packages/selection",
+    "official": true
+}

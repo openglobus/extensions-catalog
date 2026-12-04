@@ -1,0 +1,8 @@
+{
+    "id": "og.geoimage-drag",
+    "name": "Geo image drag",
+    "description": "Drags the corners of geo image layers on the globe.",
+    "npm": "@openglobus/ext-geoimage-drag",
+    "repo": "https://github.com/openglobus/og-extensions/tree/main/packages/geoimage-drag",
+    "official": true
+}
