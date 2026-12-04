@@ -1,6 +1,6 @@
 # OpenGlobus extensions catalog
 
-The list of [OpenGlobus](https://github.com/openglobus/openglobus) extensions. The extensions page and OpenGlobus Studio are built from it.
+The list of [OpenGlobus](https://github.com/openglobus/openglobus) extensions: [openglobus.github.io/extensions-catalog](https://openglobus.github.io/extensions-catalog/). The extensions page and OpenGlobus Studio are built from it.
 
 This repository keeps only cards with links. The code of an extension lives in its own repository and on npm.
 

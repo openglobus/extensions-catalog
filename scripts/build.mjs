@@ -1,6 +1,8 @@
-// Checks the cards in extensions/ and writes dist/catalog.json with the npm data of each extension.
+// Checks the cards in extensions/ and writes dist/catalog.json with the npm data of each extension
+// and the catalog page dist/index.html.
 // Run: node scripts/build.mjs
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { renderPage } from "./page.mjs";
 
 const DIR = new URL("../extensions/", import.meta.url);
 const OUT = new URL("../dist/", import.meta.url);
@@ -105,4 +107,5 @@ catalog.sort((a, b) => Number(b.official) - Number(a.official) || a.name.localeC
 
 await mkdir(OUT, { recursive: true });
 await writeFile(new URL("catalog.json", OUT), JSON.stringify(catalog, null, 2) + "\n");
-console.log(`${catalog.length} extensions in dist/catalog.json`);
+await writeFile(new URL("index.html", OUT), renderPage(catalog));
+console.log(`${catalog.length} extensions in dist/catalog.json and dist/index.html`);
