@@ -1,0 +1,8 @@
+{
+    "id": "og.visible-extent",
+    "name": "Visible extent",
+    "description": "A layer with properties.visibleExtent is drawn only inside that extent: the segment shader clips the layer and its picking, the tiles stay as they are.",
+    "npm": "@openglobus/ext-visible-extent",
+    "repo": "https://github.com/openglobus/og-extensions/tree/main/packages/visible-extent",
+    "official": true
+}

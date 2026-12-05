@@ -1,0 +1,8 @@
+{
+    "id": "og.lighting",
+    "name": "Lighting",
+    "description": "Dialog with the sun, atmosphere and sky switches, gamma, exposure, tone mapping and the lighting of each layer.",
+    "npm": "@openglobus/ext-lighting",
+    "repo": "https://github.com/openglobus/og-extensions/tree/main/packages/lighting",
+    "official": true
+}

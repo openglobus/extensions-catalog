@@ -1,0 +1,8 @@
+{
+    "id": "og.atmosphere-config",
+    "name": "Atmosphere config",
+    "description": "Dialog with the atmosphere scattering parameters and the aerial perspective.",
+    "npm": "@openglobus/ext-atmosphere-config",
+    "repo": "https://github.com/openglobus/og-extensions/tree/main/packages/atmosphere-config",
+    "official": true
+}
