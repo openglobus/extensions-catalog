@@ -13,7 +13,9 @@ const FIELDS = {
     description: "string",
     npm: "string",
     repo: "string",
-    official: "boolean"
+    official: "boolean",
+    author: "string",
+    tags: "array"
 };
 const REQUIRED = ["id", "name", "description", "npm", "repo"];
 
@@ -27,7 +29,8 @@ function checkCard(file, card) {
         if (card[key] === undefined) errors.push(`no "${key}"`);
     }
     for (const [key, type] of Object.entries(FIELDS)) {
-        if (card[key] !== undefined && typeof card[key] !== type) errors.push(`"${key}" must be a ${type}`);
+        const ok = type === "array" ? Array.isArray(card[key]) : typeof card[key] === type;
+        if (card[key] !== undefined && !ok) errors.push(`"${key}" must be a ${type}`);
     }
     if (errors.length) return errors;
 
@@ -36,6 +39,9 @@ function checkCard(file, card) {
     if (card.description.length > 200) errors.push("description is longer than 200 characters");
     if (!card.repo.startsWith("https://")) errors.push("repo must be an https url");
     if (card.official && !card.npm.startsWith("@openglobus/")) errors.push("only @openglobus packages are official");
+    if (card.tags && (card.tags.length > 5 || card.tags.some((t) => !/^[a-z0-9-]{1,20}$/.test(t)))) {
+        errors.push("tags must be up to 5 lowercase words");
+    }
 
     return errors;
 }
@@ -46,11 +52,20 @@ function moduleFile(pkg) {
     return file?.replace(/^\.\//, "");
 }
 
+function authorOf(card, pkg) {
+    if (card.author) return card.author;
+    if (card.official) return "OpenGlobus";
+    const a = pkg.author;
+    return (typeof a === "string" ? a.replace(/s*[<(].*$/, "") : a?.name) || pkg.maintainers?.[0]?.name || "";
+}
+
 async function checkPackage(card) {
-    const res = await fetch(`https://registry.npmjs.org/${card.npm}/latest`);
+    const res = await fetch(`https://registry.npmjs.org/${card.npm}`);
     if (!res.ok) return { errors: [`npm package "${card.npm}" is not found`] };
 
-    const pkg = await res.json();
+    const doc = await res.json();
+    const pkg = doc.versions?.[doc["dist-tags"]?.latest];
+    if (!pkg) return { errors: [`npm package "${card.npm}" has no latest version`] };
     const errors = [];
     const og = pkg.peerDependencies?.["@openglobus/og"];
     const file = moduleFile(pkg);
@@ -66,6 +81,8 @@ async function checkPackage(card) {
             version: pkg.version,
             og,
             license: pkg.license,
+            updated: doc.time?.[pkg.version],
+            author: authorOf(card, pkg),
             url: `https://cdn.jsdelivr.net/npm/${card.npm}@${pkg.version}/${file}`
         }
     };
@@ -97,7 +114,7 @@ const catalog = await Promise.all(
             failed = true;
             return;
         }
-        return { ...card, official: !!card.official, ...data };
+        return { ...card, official: !!card.official, tags: card.tags ?? [], ...data };
     })
 );
 

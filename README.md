@@ -4,7 +4,7 @@ The list of [OpenGlobus](https://github.com/openglobus/openglobus) extensions: [
 
 This repository keeps only cards with links. The code of an extension lives in its own repository and on npm.
 
-> **Community extensions are not reviewed by the OpenGlobus team.** The catalog checks that a package exists and is made for OpenGlobus, not what its code does. Use them at your own risk.
+> **Community extensions are made and maintained by their authors.** The catalog checks that a package exists and is made for OpenGlobus, not what its code does. For questions and issues, see the extension's repository.
 
 ## Add your extension
 
@@ -20,9 +20,12 @@ This repository keeps only cards with links. The code of an extension lives in i
     "name": "Ruler",
     "description": "Measures distances on the globe.",
     "npm": "openglobus-ext-ruler",
-    "repo": "https://github.com/author/openglobus-ext-ruler"
+    "repo": "https://github.com/author/openglobus-ext-ruler",
+    "tags": ["measure"]
 }
 ```
+
+`tags` (up to 5 lowercase words) and `author` are optional. Without `author` the catalog takes the author from npm.
 
 3. Run `node scripts/build.mjs` and open a pull request.
 
@@ -46,10 +49,13 @@ Official extensions are maintained by the OpenGlobus team and published under th
         "description": "Measures distances on the globe.",
         "npm": "openglobus-ext-ruler",
         "repo": "https://github.com/author/openglobus-ext-ruler",
+        "tags": ["measure"],
         "official": false,
         "version": "1.2.0",
         "og": "^1.0.0",
         "license": "MIT",
+        "updated": "2026-12-04T08:00:54.210Z",
+        "author": "author",
         "url": "https://cdn.jsdelivr.net/npm/openglobus-ext-ruler@1.2.0/dist/index.js"
     }
 ]

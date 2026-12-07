@@ -4,5 +4,6 @@
     "description": "Shows the elevation profile of a track drawn on the globe.",
     "npm": "@openglobus/ext-elevation-profile",
     "repo": "https://github.com/openglobus/og-extensions/tree/main/packages/elevation-profile",
+    "tags": ["terrain", "measure"],
     "official": true
 }

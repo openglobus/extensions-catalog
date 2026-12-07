@@ -4,5 +4,6 @@
     "description": "Measures distances and heights on the ground.",
     "npm": "@openglobus/ext-ruler",
     "repo": "https://github.com/openglobus/og-extensions/tree/main/packages/ruler",
+    "tags": ["measure"],
     "official": true
 }

@@ -4,5 +4,6 @@
     "description": "Adds files dropped on the globe: glb, gltf and obj models, images, GeoTIFF rasters and terrains.",
     "npm": "@openglobus/ext-drag-and-drop",
     "repo": "https://github.com/openglobus/og-extensions/tree/main/packages/drag-and-drop",
+    "tags": ["import", "models", "geotiff"],
     "official": true
 }

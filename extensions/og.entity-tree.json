@@ -4,5 +4,6 @@
     "description": "Tree of entities and their children. A click on a row selects the entity in the entity editor.",
     "npm": "@openglobus/ext-entity-tree",
     "repo": "https://github.com/openglobus/og-extensions/tree/main/packages/entity-tree",
+    "tags": ["entities", "ui"],
     "official": true
 }

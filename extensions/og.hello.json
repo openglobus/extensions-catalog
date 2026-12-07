@@ -4,5 +4,6 @@
     "description": "Shows an alert when the extension is added and removed.",
     "npm": "@openglobus/ext-hello",
     "repo": "https://github.com/openglobus/og-extensions/tree/main/packages/hello",
+    "tags": ["example"],
     "official": true
 }

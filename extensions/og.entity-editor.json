@@ -4,5 +4,6 @@
     "description": "Selects an entity on the globe, moves and rotates it with the gizmo and edits its properties. Has the 3D object manager.",
     "npm": "@openglobus/ext-entity-editor",
     "repo": "https://github.com/openglobus/og-extensions/tree/main/packages/entity-editor",
+    "tags": ["entities", "editing", "ui"],
     "official": true
 }
