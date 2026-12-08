@@ -1,0 +1,8 @@
+{
+    "id": "zemledelec.my-planet",
+    "name": "My planet",
+    "description": "Moon-like procedural planet: terrain with craters down to zoom 19, matching ground colors, its own ellipsoid and a thin gray atmosphere.",
+    "npm": "openglobus-ext-my-planet",
+    "repo": "https://github.com/Zemledelec/openglobus-ext-my-planet",
+    "tags": ["terrain", "planet", "procedural"]
+}
